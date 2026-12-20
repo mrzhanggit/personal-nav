@@ -182,6 +182,13 @@
       "name": "文章库",
       "links": [
         {
+          "title": "FUTURE · 人工智能会让我们变得更聪明？",
+          "subtitle": "2026年12月年度科技与人文特刊 · 50 篇实证 × 2031 交互沙盘",
+          "url": "https://chengbin.vip/future-ai-magazine/",
+          "emoji": "📕",
+          "tag": "AI"
+        },
+        {
           "title": "提示词终极指南 · 精读",
           "subtitle": "lauren 方法论 · 5 条原理 × 12 套提示词",
           "url": "https://chengbin.vip/lauren-reading/",
