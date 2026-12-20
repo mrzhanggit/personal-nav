@@ -1,241 +1,196 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的学习导航</title>
-<style>
-  :root {
-    --bg: #f5f5f0;
-    --card-bg: #ffffff;
-    --text: #2c2c2c;
-    --text-secondary: #666;
-    --accent: #3b5998;
-    --border: #e8e8e0;
-    --shadow: 0 2px 12px rgba(0,0,0,0.06);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding: 40px 20px 80px;
-  }
-
-  .container { width: 100%; max-width: 720px; }
-
-  header {
-    text-align: center;
-    padding: 48px 0 40px;
-  }
-  header h1 {
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--text);
-    margin-bottom: 8px;
-  }
-  header p {
-    font-size: 14px;
-    color: var(--text-secondary);
-    letter-spacing: 1px;
-  }
-
-  .section { margin-bottom: 32px; }
-
-  .section-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    padding: 0 4px 12px;
-  }
-
-  .card-grid { display: flex; flex-direction: column; gap: 10px; }
-
-  .card {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
-    text-decoration: none;
-    color: var(--text);
-    transition: all 0.2s ease;
-    box-shadow: var(--shadow);
-    cursor: pointer;
-  }
-  .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    border-color: #ccc;
-  }
-
-  .card-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0;
-  }
-
-  .card-body { flex: 1; min-width: 0; }
-
-  .card-title { font-size: 16px; font-weight: 600; margin-bottom: 3px; }
-  .card-subtitle { font-size: 12px; color: var(--text-secondary); }
-
-  .card-tag {
-    display: inline-block;
-    font-size: 11px;
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-weight: 500;
-    flex-shrink: 0;
-  }
-
-  .card-arrow {
-    color: #ccc;
-    font-size: 16px;
-    flex-shrink: 0;
-    transition: transform 0.2s;
-  }
-  .card:hover .card-arrow {
-    transform: translateX(3px);
-    color: var(--accent);
-  }
-
-  footer {
-    text-align: center;
-    padding-top: 40px;
-    font-size: 12px;
-    color: #bbb;
-    letter-spacing: 1px;
-  }
-
-  @media (max-width: 480px) {
-    .card { padding: 14px 16px; gap: 12px; }
-    .card-icon { width: 38px; height: 38px; font-size: 17px; }
-    .card-title { font-size: 15px; }
-    .card-tag { font-size: 10px; padding: 2px 8px; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHENGBIN INDEX · 个人学习导航与数字书房</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2368160C'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F4B15B'%3EC%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 
-<div class="container">
-  <header>
-    <h1 id="page-title">我的学习导航</h1>
-    <p id="page-subtitle">阅读 · 播客 · 知识整理</p>
+  <!-- Sticky Single-Row Editorial Masthead with Unified Inline SVG Icons -->
+  <header class="masthead-bar">
+    <div class="masthead-inner">
+      <div class="brand-group">
+        <a href="#hero" class="brand-logo">CHENGBIN</a>
+        <span class="brand-issue tabular" id="totalCountLabel">31 篇馆藏 · 12 个专栏</span>
+      </div>
+
+      <div class="search-wrap desktop-search-wrap" id="desktopSearchWrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <input type="search" id="navSearchInput" class="search-input" placeholder="检索书房、文明史、课程或工具…" aria-label="检索全部导航馆藏" />
+        <span class="search-kbd" aria-hidden="true">⌘K</span>
+        <button type="button" class="search-clear-btn" id="desktopClearSearch" aria-label="清空搜索">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" class="action-btn icon-only mobile-search-trigger" id="mobileSearchTrigger" aria-label="展开搜索框" aria-expanded="false">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button type="button" class="action-btn" id="randomPickBtn" title="随机抽取一篇馆藏">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg>
+          <span class="desktop-label">随机翻页</span>
+        </button>
+        <button type="button" class="action-btn" id="themeToggleBtn">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+          <span class="desktop-label">暗夜</span>
+        </button>
+        <div class="info-popover-wrap">
+          <button type="button" class="action-btn icon-only" id="infoPopoverBtn" aria-label="导航页说明" aria-expanded="false">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/></svg>
+          </button>
+          <div class="info-popover" id="infoPopover" role="dialog" aria-label="使用说明">
+            <strong>CHENGBIN INDEX · 个人数字书房</strong>
+            实时读取自 <code>links.json</code>，本地自动保存星标置顶与最近阅读足迹。
+            <ul>
+              <li>按 <code>⌘K</code> 或 <code>/</code> 随时全库检索</li>
+              <li>点击任意卡片 <code>☆</code> 收藏至顶部书签条</li>
+              <li>点击 12 专栏胶囊直达对应版块</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Expandable Search Row (With custom clear button!) -->
+    <div class="mobile-search-row" id="mobileSearchRow">
+      <div class="search-wrap" id="mobileSearchWrap" style="max-width:none;">
+        <span class="search-icon" aria-hidden="true">
+          <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <input type="search" id="mobileSearchInput" class="search-input" placeholder="检索 31 篇馆藏与 12 专栏…" aria-label="移动端检索" />
+        <button type="button" class="search-clear-btn" id="mobileClearSearch" aria-label="清空搜索">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <div id="content"></div>
+  <div class="page-main">
+    <!-- 1. Hero Spread (Unobstructed Collector's Cover + Personal Library Identity) -->
+    <section class="hero-spread" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-cover-wrap">
+            <a class="hero-cover-card" href="https://chengbin.vip/future-ai-magazine/" target="_blank" rel="noopener">
+              <img src="assets/art/cover.jpg" alt="FUTURE 2026年12月刊封面" decoding="async" />
+            </a>
+            <div class="hero-cover-caption">本月主推特刊 · ISSUE NO.12</div>
+          </div>
 
-  <footer id="page-footer">设为浏览器首页 · 随时访问</footer>
-</div>
+          <div>
+            <span class="kicker">PERSONAL DIGITAL LIBRARY · CHENGBIN.VIP</span>
+            <h1 class="hero-title">阅读、文明与工具的<span class="amber nowrap">个人数字书房</span></h1>
+            <p class="hero-sub">
+              收录 31 篇自建交互精读、千年历史年表、投资播客与 AI 实战工坊，随时从这里续读知识库。
+            </p>
 
-<script>
-// ── 颜色循环：给不同 section 的卡片图标分配不同背景色 ──
-const iconColors = ['#e8f0fe','#fef7e0','#fce4ec','#e8f5e9','#ede7f6','#fff3e0','#e0f2f1','#f3e5f5'];
-// ── 标签颜色映射 ──
-const tagColors = [
-  { bg: '#e8f4f8', text: '#2c7a8c' },
-  { bg: '#fef3e2', text: '#b86e1c' },
-  { bg: '#e8eaf6', text: '#4a3f8c' },
-  { bg: '#e8f5e9', text: '#2e7d32' },
-];
+            <div class="hero-issue-strip">
+              <div class="hero-issue-text">
+                <strong>新刊上线 · NO.12</strong> —— 50 篇顶级期刊实证 × 2031 认知杠杆沙盘，拆解算法时代的人类好奇心。
+              </div>
+              <a class="btn-amber" href="https://chengbin.vip/future-ai-magazine/" target="_blank" rel="noopener">翻阅本期特刊 ↗</a>
+            </div>
 
-(async function load() {
-  const resp = await fetch('links.json');
-  const data = await resp.json();
+            <div class="hero-picks-head">
+              <span id="heroPicksLabel">高频直达 &amp; 编辑精选</span>
+              <button type="button" class="hero-all-link" id="heroAllBtn">全部馆藏 ↓</button>
+            </div>
+            <div class="hero-picks-grid" id="heroPicksGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  document.getElementById('page-title').textContent = data.title;
-  document.getElementById('page-subtitle').textContent = data.subtitle;
-  document.getElementById('page-footer').textContent = data.footer;
+    <!-- 2. Department Filters + 12-Category Contents Index -->
+    <div class="control-band">
+      <div class="container">
+        <div class="search-status-bar" id="searchStatusBar">
+          <span id="searchStatusText" class="tabular" style="font-weight:600;"></span>
+          <button type="button" class="action-btn" id="clearSearchStatusBtn" style="padding:0 14px;font-size:0.8rem;">清除检索</button>
+        </div>
 
-  const content = document.getElementById('content');
-  let colorIdx = 0;
-  const tagMap = {};
-  let tagColorIdx = 0;
+        <div class="dept-pills" id="deptPills" role="tablist" aria-label="按主题分部与收藏筛选"></div>
 
-  data.categories.forEach(cat => {
-    const section = document.createElement('div');
-    section.className = 'section';
+        <div class="atlas-bar-box" id="atlasBarBox">
+          <div class="atlas-head">
+            <span class="atlas-title">馆藏编目索引 · 12 专栏直达</span>
+            <span style="color:var(--ink-muted);" class="tabular">点击任意专栏胶囊即刻定位</span>
+          </div>
+          <div class="atlas-track" id="atlasTrack" aria-hidden="true"></div>
+          <div class="cat-index-chips" id="catIndexChips"></div>
+        </div>
 
-    const title = document.createElement('div');
-    title.className = 'section-title';
-    title.textContent = cat.name;
-    section.appendChild(title);
+        <div class="pinned-shelf" id="pinnedSection" hidden>
+          <div class="pinned-strip" id="pinnedStrip"></div>
+        </div>
+      </div>
+    </div>
 
-    const grid = document.createElement('div');
-    grid.className = 'card-grid';
+    <!-- 3. Magazine Wings (Hydrated from links.json — 01..31 sequential) -->
+    <main id="wingsContainer"></main>
 
-    cat.links.forEach(link => {
-      const a = document.createElement('a');
-      a.className = 'card';
-      a.href = link.url;
-      a.target = '_blank';
+    <!-- 4. Clean Empty State -->
+    <section class="empty-state" id="emptyState" hidden>
+      <h3>未找到匹配的馆藏条目</h3>
+      <p>试试下方热门主题，或一键恢复浏览全部 31 篇馆藏。</p>
+      <div class="hot-tags-row">
+        <button type="button" class="hot-tag-btn" data-hot-tag="文艺复兴">文艺复兴</button>
+        <button type="button" class="hot-tag-btn" data-hot-tag="时间线">历史时间线</button>
+        <button type="button" class="hot-tag-btn" data-hot-tag="AI">AI 专题</button>
+        <button type="button" class="hot-tag-btn" data-hot-tag="播客">投资播客</button>
+      </div>
+      <button type="button" class="btn-amber" id="resetFilterBtn">恢复全部馆藏</button>
+    </section>
+  </div>
 
-      // icon
-      const icon = document.createElement('div');
-      icon.className = 'card-icon';
-      icon.style.background = iconColors[colorIdx % iconColors.length];
-      icon.textContent = link.emoji || '📄';
-      a.appendChild(icon);
-      colorIdx++;
+  <!-- 5. Centered Serendipity Discovery Modal -->
+  <div class="modal-backdrop" id="serendipityModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="serendipity-modal">
+      <div class="modal-top">
+        <span class="kicker" id="modalCatTag" style="margin:0;">SERENDIPITY · 随机翻一页</span>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="关闭弹窗">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-sub" id="modalSub"></p>
+      <div class="modal-actions">
+        <a id="modalOpenLink" class="btn-amber" href="#" target="_blank" rel="noopener">立即翻阅 ↗</a>
+        <button type="button" class="btn-outline-light" id="modalRerollBtn">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+          再抽一篇
+        </button>
+        <button type="button" class="btn-outline-light" id="modalStarBtn">☆ 收藏置顶</button>
+      </div>
+    </div>
+  </div>
 
-      // body
-      const body = document.createElement('div');
-      body.className = 'card-body';
-      const t = document.createElement('div');
-      t.className = 'card-title';
-      t.textContent = link.title;
-      body.appendChild(t);
-      const s = document.createElement('div');
-      s.className = 'card-subtitle';
-      s.textContent = link.subtitle || '';
-      body.appendChild(s);
-      a.appendChild(body);
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="float-top-btn" id="floatTopBtn" aria-label="返回顶部与目录">
+    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    <span class="float-top-label">顶部目录</span>
+  </button>
 
-      // tag
-      if (link.tag) {
-        if (!(link.tag in tagMap)) {
-          tagMap[link.tag] = tagColors[tagColorIdx % tagColors.length];
-          tagColorIdx++;
-        }
-        const tc = tagMap[link.tag];
-        const tagEl = document.createElement('span');
-        tagEl.className = 'card-tag';
-        tagEl.textContent = link.tag;
-        tagEl.style.background = tc.bg;
-        tagEl.style.color = tc.text;
-        a.appendChild(tagEl);
-      }
+  <!-- 6. Production Editorial Colophon Footer -->
+  <footer class="colophon-footer">
+    <div class="container colophon-inner">
+      <div>
+        <div class="colophon-logo">CHENGBIN</div>
+        <div class="colophon-note">chengbin.vip · 个人数字书房与学习导航 · 设为浏览器首页随时翻阅</div>
+      </div>
+      <div class="colophon-note tabular">VOL.2026 · COLLECTOR'S EDITION · <a href="#hero" style="color:var(--amber-bright);margin-left:6px;">返回顶部 ↑</a></div>
+    </div>
+  </footer>
 
-      // arrow
-      const arrow = document.createElement('span');
-      arrow.className = 'card-arrow';
-      arrow.textContent = '→';
-      a.appendChild(arrow);
-
-      grid.appendChild(a);
-    });
-
-    section.appendChild(grid);
-    content.appendChild(section);
-  });
-})();
-</script>
-
+  <script src="app.js?v=4"></script>
 </body>
 </html>
