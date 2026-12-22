@@ -415,7 +415,7 @@
 
   function buildCardHtml(item, q, extraClass) {
     const isStarred = pinnedUrls.includes(item.url);
-    const isAccent = item.url.includes("future-ai-magazine");
+    const isAccent = item.url.includes("future-ai-magazine") || item.url.includes("satoshis-armor-magazine");
     const folioNum = String(item.globalIndex).padStart(2, "0");
     const pubLabel = formatPublisherLabel(item.url);
 
