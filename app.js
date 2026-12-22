@@ -836,6 +836,10 @@
 
     const countBadge = document.getElementById("totalCountLabel");
     if (countBadge) countBadge.textContent = `${flatLinks.length} 篇馆藏 · ${allCategoriesMap.size} 个专栏`;
+    const heroNum = document.getElementById("heroTotalNum");
+    if (heroNum) heroNum.textContent = String(flatLinks.length);
+    const emptyNum = document.getElementById("emptyTotalNum");
+    if (emptyNum) emptyNum.textContent = String(flatLinks.length);
 
     renderHeroPicks();
     renderControls();

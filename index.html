@@ -66,7 +66,7 @@
         <span class="search-icon" aria-hidden="true">
           <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </span>
-        <input type="search" id="mobileSearchInput" class="search-input" placeholder="检索 31 篇馆藏与 12 专栏…" aria-label="移动端检索" />
+        <input type="search" id="mobileSearchInput" class="search-input" placeholder="检索全部馆藏与专栏…" aria-label="移动端检索" />
         <button type="button" class="search-clear-btn" id="mobileClearSearch" aria-label="清空搜索">
           <svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -90,7 +90,7 @@
             <span class="kicker">PERSONAL DIGITAL LIBRARY · CHENGBIN.VIP</span>
             <h1 class="hero-title">阅读、文明与工具的<span class="amber nowrap">个人数字书房</span></h1>
             <p class="hero-sub">
-              收录 31 篇自建交互精读、千年历史年表、投资播客与 AI 实战工坊，随时从这里续读知识库。
+              收录 <span id="heroTotalNum">32</span> 篇自建交互精读、千年历史年表、投资播客与 AI 实战工坊，随时从这里续读知识库。
             </p>
 
             <div class="hero-issue-strip">
@@ -141,7 +141,7 @@
     <!-- 4. Clean Empty State -->
     <section class="empty-state" id="emptyState" hidden>
       <h3>未找到匹配的馆藏条目</h3>
-      <p>试试下方热门主题，或一键恢复浏览全部 31 篇馆藏。</p>
+      <p>试试下方热门主题，或一键恢复浏览全部 <span id="emptyTotalNum">32</span> 篇馆藏。</p>
       <div class="hot-tags-row">
         <button type="button" class="hot-tag-btn" data-hot-tag="文艺复兴">文艺复兴</button>
         <button type="button" class="hot-tag-btn" data-hot-tag="时间线">历史时间线</button>
@@ -191,6 +191,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
